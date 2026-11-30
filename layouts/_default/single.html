@@ -1,0 +1,205 @@
+{{ define "main" }}
+  {{- $isPost := eq .Section "posts" -}}
+
+  {{- if not $isPost -}}
+  <!-- Standalone academic / info page (Publications, Honors, Activities, etc.) -->
+  <article class="w-full">
+    <header class="mb-7 pb-4 border-b editorial-divider">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+        {{ .Title }}
+      </h1>
+      {{ with .Description }}
+      <p class="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+        {{ . }}
+      </p>
+      {{ end }}
+    </header>
+
+    <div class="editorial-surface p-5 sm:p-8">
+      {{ .Content }}
+    </div>
+  </article>
+  {{- else -}}
+  <!-- Blog Post -->
+  <article class="editorial-surface overflow-hidden">
+    <header class="border-b editorial-divider">
+      <div class="article-inner py-7 sm:py-9">
+        {{ if .Params.categories }}
+        <div class="mb-3 flex flex-wrap gap-2">
+          {{ range first 2 .Params.categories }}
+          <a href="{{ "/categories/" | relLangURL }}{{ . | urlize }}" class="font-ui text-xs font-medium inline-flex items-center px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">
+            {{ . }}
+          </a>
+          {{ end }}
+        </div>
+        {{ end }}
+
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-gray-100 leading-tight mb-4">
+          {{ .Title }}
+        </h1>
+
+        {{ $shareTitle := .Title }}
+        {{ with .Params.share_title }}{{ $shareTitle = . }}{{ end }}
+        {{ $shareText := "" }}
+        {{ with .Params.share_description }}{{ $shareText = . }}{{ end }}
+        {{ if and (not $shareText) .Description }}{{ $shareText = .Description }}{{ end }}
+        {{ if and (not $shareText) .Summary }}{{ $shareText = .Summary | plainify | htmlUnescape }}{{ end }}
+        {{ if not $shareText }}{{ $shareText = site.Title }}{{ end }}
+        {{ $shareText = $shareText | plainify | htmlUnescape | replaceRE `\s+` " " | truncate 120 }}
+
+        <div class="flex flex-wrap items-center font-ui text-xs sm:text-sm text-gray-500 dark:text-gray-400 gap-x-4 gap-y-2">
+          {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
+          {{ $dateHuman := .Date.Format "2006-01-02" }}
+          <time datetime="{{ $dateMachine }}" class="inline-flex items-center tabular-nums">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            {{ $dateHuman }}
+          </time>
+
+          {{- $readMins := math.Round (div (countwords .Content) 200.0) -}}
+          {{- if lt $readMins 1 }}{{ $readMins = 1 }}{{ end -}}
+          <span class="inline-flex items-center tabular-nums">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            {{ $readMins }} 分钟阅读
+          </span>
+
+          <span id="busuanzi_container_page_pv" class="inline-flex items-center whitespace-nowrap tabular-nums" style="display: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 opacity-70 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+            </svg>
+            <span>阅读量 <span id="busuanzi_value_page_pv"></span></span>
+          </span>
+
+          <div
+            class="sm:ml-auto"
+            data-share-widget
+            data-share-url="{{ .Permalink }}"
+            data-share-title="{{ $shareTitle }}"
+            data-share-text="{{ $shareText }}"
+            data-share-label-default="分享"
+            data-share-label-success="已复制"
+            data-share-copy-summary-success="已复制分享文本"
+            data-share-copy-failed="复制失败"
+          >
+            <button
+              type="button"
+              class="share-trigger inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs sm:text-sm transition-colors"
+              data-share-copy-summary
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.59 13.51l6.83 3.98M15.41 6.51L8.59 10.49" />
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+              </svg>
+              <span data-share-label>分享</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    {{/* Collapsible Table of Contents */}}
+    {{ $tocRaw := .TableOfContents }}
+    {{ $tocClean := $tocRaw | replaceRE "<li>\\s*</li>" "" }}
+    {{ $tocSanitized := $tocClean
+        | replaceRE `\son\w+\s*=\s*"[^"]*"` ""      | replaceRE `\son\w+\s*=\s*'[^']*'` ""
+        | replaceRE `\sstyle\s*=\s*"[^"]*"` ""       | replaceRE `\sstyle\s*=\s*'[^']*'` ""
+        | replaceRE `\sclass\s*=\s*"[^"]*"` ""       | replaceRE `\sclass\s*=\s*'[^']*'` ""
+        | replaceRE `href\s*=\s*"(https?://[^"]*|/[^\"]*|mailto:[^"]*|javascript:[^"]*)"` `href="#"`
+        | replaceRE `href\s*=\s*'(https?://[^']*|/[^']*|mailto:[^']*|javascript:[^']*)'` `href="#"`
+    }}
+    {{ if gt (len ($tocSanitized | plainify)) 0 }}
+    <div class="article-inner pt-6" x-data="{ open: false }">
+      <button
+        type="button"
+        class="w-full flex items-center justify-between font-ui text-sm font-medium text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-slate-800/70 hover:bg-gray-100 dark:hover:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg px-4 py-2.5 transition-colors cursor-pointer"
+        @click="open = !open"
+        aria-controls="toc-content"
+        :aria-expanded="open.toString()"
+      >
+        <span class="inline-flex items-center gap-2">
+          <svg class="h-4 w-4 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h14" />
+          </svg>
+          文章目录
+        </span>
+        <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+        </svg>
+        <svg x-show="open" x-cloak xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M14.77 12.79a.75.75 0 01-1.06-.02L10 8.832 6.29 12.77a.75.75 0 11-1.08-1.04l4.25-4.5a.75.75 0 011.08 0l4.25 4.5a.75.75 0 01-.02 1.06z" clip-rule="evenodd" />
+        </svg>
+      </button>
+      <div id="toc-content" x-cloak x-show="open" x-transition class="mt-2.5 border border-gray-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-900 p-4 text-sm leading-relaxed">
+        <div class="prose prose-sm max-w-none">
+          {{ $tocSanitized | safeHTML }}
+        </div>
+      </div>
+    </div>
+    {{ end }}
+
+    <div class="article-inner article-prose py-7 prose prose-sm sm:prose lg:prose-lg max-w-none">
+      {{ .Content }}
+    </div>
+
+    {{ $updated := .Lastmod }}
+    {{ with .GitInfo }}{{ $updated = .AuthorDate }}{{ end }}
+    {{ if $updated }}
+    <div class="article-inner pb-5 font-ui text-xs sm:text-sm text-gray-500 dark:text-gray-400 flex items-center tabular-nums">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+      </svg>
+      最后更新于 {{ $updated.Format "2006-01-02" }}
+    </div>
+    {{ end }}
+
+    <footer class="py-6 bg-gray-50/70 dark:bg-slate-900/50 border-t editorial-divider">
+      <div class="article-inner">
+        {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
+
+        {{ $prev := .PrevInSection }}
+        {{ $next := .NextInSection }}
+        {{ if or $prev $next }}
+        <nav class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="文章翻页">
+          {{ if $prev }}
+          <a href="{{ $prev.RelPermalink }}" class="group block p-4 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-lg hover:border-blue-400 dark:hover:border-blue-500 transition-colors">
+            <div class="font-ui text-xs text-gray-500 dark:text-gray-400 mb-1 flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 mr-1 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              上一篇
+            </div>
+            <div class="text-sm font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-2">{{ $prev.Title }}</div>
+          </a>
+          {{ end }}
+
+          {{ if $next }}
+          <a href="{{ $next.RelPermalink }}" class="group block p-4 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-lg hover:border-blue-400 dark:hover:border-blue-500 transition-colors sm:text-right sm:col-start-2">
+            <div class="font-ui text-xs text-gray-500 dark:text-gray-400 mb-1 flex items-center sm:justify-end">
+              <span>下一篇</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 ml-1 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+            <div class="text-sm font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-2">{{ $next.Title }}</div>
+          </a>
+          {{ end }}
+        </nav>
+        {{ end }}
+      </div>
+    </footer>
+  </article>
+
+  {{- $comments := trim (partial "disqus_lazy.html" .) " \n\r\t" -}}
+  {{- if $comments }}
+  <div class="mt-6 editorial-surface overflow-hidden theme-card">
+    {{ $comments | safeHTML }}
+  </div>
+  {{- end }}
+  {{- end -}}
+{{ end }}

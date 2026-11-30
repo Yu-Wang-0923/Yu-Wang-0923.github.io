@@ -1,0 +1,25 @@
+{{ define "main" }}
+  <section class="w-full">
+    <header class="mb-7 pb-4 border-b editorial-divider flex flex-wrap items-baseline justify-between gap-2">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+        {{ .Title }}
+      </h1>
+      <span class="font-ui text-xs sm:text-sm text-gray-500 dark:text-gray-400 tabular-nums">
+        共 {{ len .Data.Terms }} 个标签
+      </span>
+    </header>
+
+    <div class="editorial-surface p-6 sm:p-8">
+      <div class="flex flex-wrap gap-2.5">
+        {{ range .Data.Terms.ByCount }}
+        <a href="{{ .Page.RelPermalink }}" class="tag-chip font-ui inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-200 border border-transparent hover:border-blue-300 dark:hover:border-blue-500/50 hover:text-blue-700 dark:hover:text-blue-300 transition-colors">
+          <span>#{{ .Page.Title }}</span>
+          <span class="count-badge text-xs font-semibold tabular-nums px-1.5 py-0.5 rounded-full bg-white dark:bg-slate-900 text-gray-500 dark:text-gray-400">
+            {{ .Count }}
+          </span>
+        </a>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}

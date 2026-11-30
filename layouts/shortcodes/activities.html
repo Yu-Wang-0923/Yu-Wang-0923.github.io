@@ -1,0 +1,71 @@
+{{/* Academic activities listing, sharing the year-rail editorial system from assets/css/citation.css.
+     Data: data/activities.json ([{year, date, location, title, talk, slides}]).
+     CSS-only tabs: 全部 / 学术报告. */}}
+{{- $all := hugo.Data.activities -}}
+{{- $talks := where $all "talk" "!=" "" -}}
+{{- with resources.Get "css/citation.css" -}}
+<style>{{ .Content | safeCSS }}</style>
+{{- end -}}
+{{- partial "tab-rules.html" (dict "name" "act-tabs" "ids" (slice "all" "talks")) -}}
+
+{{- $sections := slice
+      (dict "id" "all" "title" "全部活动" "items" $all)
+      (dict "id" "talks" "title" "学术报告" "items" $talks) -}}
+
+<div class="pub-page act-page">
+  {{- range $sections }}
+  <input class="pub-tabinput" type="radio" name="act-tabs" id="act-tabs-{{ .id }}"{{ if eq .id "all" }} checked{{ end }}>
+  {{- end }}
+
+  <div class="pub-tabs">
+    {{- range $sections }}
+    <label class="pub-tab pub-tab--{{ .id }}" for="act-tabs-{{ .id }}">{{ .title }}<span class="pub-tab__count">{{ len .items }}</span></label>
+    {{- end }}
+  </div>
+
+  {{- range $sections }}
+  {{- $items := .items -}}
+  {{- $years := slice -}}
+  {{- range $items -}}
+    {{- with .year }}{{ $years = $years | append . }}{{ end -}}
+  {{- end -}}
+
+  <section class="pub-panel pub-panel--{{ .id }}" id="panel-{{ .id }}">
+    {{- range uniq $years }}
+    {{- $year := . -}}
+    {{- $yearItems := where $items "year" $year -}}
+    <div class="pub-group">
+      <div class="pub-group__year">{{ $year }}</div>
+      <div class="pub-group__items">
+        {{- range $yearItems }}
+        {{- $item := . -}}
+        <div class="act-item">
+          <div class="act-item__top">
+            <span class="act-item__title">{{ $item.title }}</span>
+          </div>
+          <div class="act-item__meta">
+            <span>{{ $item.date }}</span>
+            {{- with $item.location }}
+            <span class="act-item__sep" aria-hidden="true">&middot;</span>
+            <span>{{ . }}</span>
+            {{- end }}
+          </div>
+          {{- with $item.talk }}
+          <div class="act-item__talk">
+            <span class="act-item__talk-badge">报告</span>
+            <span class="act-item__talk-title">{{ . }}</span>
+            {{- with $item.slides }}
+            <a class="pub-cite__action" style="margin-left: 0.15rem;" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="Slides：{{ $item.talk }}">
+              <svg class="pub-cite__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>Slides
+            </a>
+            {{- end }}
+          </div>
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>

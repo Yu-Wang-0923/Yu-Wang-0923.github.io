@@ -1,0 +1,43 @@
+{{- $page := .page -}}
+{{- $menuID := .menuID -}}
+{{- $variant := .variant | default "desktop" -}}
+
+{{- with index site.Menus $menuID -}}
+  {{- if eq $variant "mobile" -}}
+  <nav aria-label="移动端导航">
+    <ul class="list-none flex flex-col gap-1 m-0 p-0">
+      {{- range . -}}
+        {{- $isCurrent := or ($page.IsMenuCurrent .Menu .) ($page.HasMenuCurrent .Menu .) -}}
+        <li>
+          <a
+            href="{{ .URL }}"
+            class="mobile-nav-link{{ if $isCurrent }} is-active{{ end }}"
+            {{ if $isCurrent }}aria-current="page"{{ end }}
+            @click="mobileOpen = false"
+          >
+            <span>{{ .Name }}</span>
+            {{- if $isCurrent }}
+            <span class="h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400" aria-hidden="true"></span>
+            {{- end }}
+          </a>
+        </li>
+      {{- end -}}
+    </ul>
+  </nav>
+  {{- else -}}
+  <nav aria-label="主导航">
+    <ul class="list-none flex flex-row items-center gap-0.5 lg:gap-1 m-0 p-0 whitespace-nowrap">
+      {{- range . -}}
+        {{- $isCurrent := or ($page.IsMenuCurrent .Menu .) ($page.HasMenuCurrent .Menu .) -}}
+        <li>
+          <a
+            href="{{ .URL }}"
+            class="site-nav-link{{ if $isCurrent }} is-active{{ end }}"
+            {{ if $isCurrent }}aria-current="page"{{ end }}
+          >{{ .Name }}</a>
+        </li>
+      {{- end -}}
+    </ul>
+  </nav>
+  {{- end -}}
+{{- end -}}

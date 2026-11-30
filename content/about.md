@@ -11,5 +11,5 @@ layout: "about"
 
 ## 联系我
 
-- GitHub：https://github.com/Yu-Wang-0923
-- Email：yuwang2024@ruc.edu.cn / yuwang@bimsa.cn
+- GitHub：[github.com/Yu-Wang-0923](https://github.com/Yu-Wang-0923)
+- Email：[yuwang2024@ruc.edu.cn](mailto:yuwang2024@ruc.edu.cn) / [yuwang@bimsa.cn](mailto:yuwang@bimsa.cn)

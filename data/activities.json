@@ -1,0 +1,138 @@
+[
+  {
+    "year": "2026",
+    "date": "2026/9/18 – 2026/9/20",
+    "location": "内蒙古师范大学",
+    "title": "魅丽数学系列会议-数学与力学专题研讨会",
+    "talk": "如何从静态数据中恢复动态交互网络",
+    "slides": ""
+  },
+  {
+    "year": "2026",
+    "date": "2026/7/17 – 2026/7/19",
+    "location": "厦门佰翔五通酒店",
+    "title": "第七届大数据与人工智能科学大会",
+    "talk": "",
+    "slides": ""
+  },
+  {
+    "year": "2026",
+    "date": "2026/6/20 – 2026/6/21",
+    "location": "西安",
+    "title": "\"AI+核聚变\"主题工作坊",
+    "talk": "",
+    "slides": ""
+  },
+  {
+    "year": "2026",
+    "date": "2026/6/5 – 2026/6/7",
+    "location": "内蒙古师范大学",
+    "title": "2026年数学与人工智能交叉应用研讨会",
+    "talk": "如何使用idopNetwork软件包平台",
+    "slides": "/pdfs/idopnetwork-platform-slides-2026.pptx"
+  },
+  {
+    "year": "2026",
+    "date": "2026/5/29 – 2026/5/31",
+    "location": "内蒙古师范大学",
+    "title": "2026年夏季青年数学论坛",
+    "talk": "如何从静态数据中恢复动态交互网络",
+    "slides": "/pdfs/dynamic-interaction-network-slides-2026.pptx"
+  },
+  {
+    "year": "2026",
+    "date": "2026/5/16 – 2026/5/17",
+    "location": "北京林业大学",
+    "title": "idopNetwork与复杂生物系统解析培训班",
+    "talk": "如何使用idopNetwork软件包平台",
+    "slides": "/pdfs/idopnetwork-platform-slides-2026.pptx"
+  },
+  {
+    "year": "2026",
+    "date": "2026/5/9 – 2026/5/10",
+    "location": "301医院",
+    "title": "智能医学信息工程专题会议",
+    "talk": "",
+    "slides": ""
+  },
+  {
+    "year": "2026",
+    "date": "2026/4/19 – 2026/4/22",
+    "location": "上海数学与交叉学科研究院",
+    "title": "学术交流",
+    "talk": "",
+    "slides": ""
+  },
+  {
+    "year": "2025",
+    "date": "2025/11/27 – 2025/11/30",
+    "location": "中国北京中关村国际创新中心",
+    "title": "第二届植物时空组学国际研讨会",
+    "talk": "",
+    "slides": ""
+  },
+  {
+    "year": "2025",
+    "date": "2025/7/18 – 2025/7/20",
+    "location": "桂林大公馆酒店",
+    "title": "第六届大数据与人工智能科学大会",
+    "talk": "",
+    "slides": ""
+  },
+  {
+    "year": "2025",
+    "date": "2025/6/20 – 2025/6/22",
+    "location": "武汉大学",
+    "title": "第三届机器学习与统计学会议",
+    "talk": "",
+    "slides": ""
+  },
+  {
+    "year": "2024",
+    "date": "2024/10/4 – 2024/10/6",
+    "location": "北京雁栖湖应用数学研究院",
+    "title": "Mini-Workshop on the Yau-Yau Filter and Its Applications",
+    "talk": "Yau-Yau Filter: Algorithm Theory and Code",
+    "slides": "/pdfs/yauyau-filter-slides-2024.pdf"
+  },
+  {
+    "year": "2024",
+    "date": "2024/9/22 – 2024/9/24",
+    "location": "上海数学与交叉学科研究院",
+    "title": "网络构建、GLMY理论与Yau-Yau Filter专题讲座",
+    "talk": "",
+    "slides": ""
+  },
+  {
+    "year": "2024",
+    "date": "2024/8/6 – 2024/8/7",
+    "location": "内蒙古师范大学",
+    "title": "2024年人工智能学术研讨会",
+    "talk": "不同视角下的扩散模型",
+    "slides": "/pdfs/diffusion-model-slides-2024.pptx"
+  },
+  {
+    "year": "2024",
+    "date": "2024/7/12 – 2024/7/14",
+    "location": "银川国际学术交流中心铂瑞酒店",
+    "title": "第五届全国大数据与人工智能科学大会",
+    "talk": "",
+    "slides": ""
+  },
+  {
+    "year": "2023",
+    "date": "2023/12/18 – 2023/12/22",
+    "location": "清华三亚国际数学论坛",
+    "title": "计算拓扑与应用研讨会",
+    "talk": "",
+    "slides": ""
+  },
+  {
+    "year": "2023",
+    "date": "2023/3/18 – 2023/3/19",
+    "location": "赤峰市富力万达嘉华酒店",
+    "title": "内蒙古自治区数学学会2023年学术年会",
+    "talk": "",
+    "slides": ""
+  }
+]

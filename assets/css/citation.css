@@ -157,6 +157,14 @@
   margin-top: 0;
 }
 
+.pub-page .pub-group:has(> .pub-group__year:empty) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pub-page .pub-group__year:empty {
+  display: none;
+}
+
 .pub-page .pub-group__year {
   font-family: var(--font-ui);
   font-size: 0.8125rem;
@@ -411,4 +419,94 @@
 .hon-page .pub-cite__venue,
 .hon-page .pub-cite__authors {
   margin-left: 0.25em;
+}
+
+/* ---------- activities page: structured event rows sharing the year-rail grammar ---------- */
+.act-page .act-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0;
+  margin: 0;
+}
+
+.act-page .act-item + .act-item {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--pub-line);
+}
+
+.act-page .act-item__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.act-page .act-item__title {
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--pub-ink);
+}
+
+.act-page .act-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.78125rem;
+  color: var(--pub-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.act-page .act-item__sep {
+  opacity: 0.45;
+}
+
+.act-page .act-item__talk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  margin-top: 0.15rem;
+  font-size: 0.8438rem;
+  line-height: 1.55;
+  color: var(--pub-body);
+}
+
+.act-page .act-item__talk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--pub-accent);
+  background: rgba(37, 99, 235, 0.08);
+  padding: 0.08rem 0.45rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+.dark .act-page .act-item__talk-badge {
+  color: #93c5fd;
+  background: rgba(96, 165, 250, 0.15);
+}
+
+.act-page .act-item__talk-title {
+  color: var(--pub-ink);
+}
+
+@media (max-width: 640px) {
+  .act-page .act-item__title {
+    font-size: 0.875rem;
+  }
+
+  .act-page .act-item__talk {
+    font-size: 0.8125rem;
+  }
 }

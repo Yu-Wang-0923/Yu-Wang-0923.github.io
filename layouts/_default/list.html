@@ -1,0 +1,85 @@
+{{ define "main" }}
+  <section class="w-full">
+    <header class="mb-7 pb-4 border-b editorial-divider flex flex-wrap items-baseline justify-between gap-2">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
+        {{ .Title }}
+      </h1>
+      <span class="font-ui text-xs sm:text-sm text-gray-500 dark:text-gray-400 tabular-nums">
+        共 {{ len .Pages }} 篇
+      </span>
+    </header>
+
+    <div>
+      {{ range (.Pages.GroupByDate "2006").Reverse }}
+      <div class="post-year-group">
+        <div class="post-year-label">{{ .Key }}</div>
+
+        <div class="space-y-3 min-w-0">
+          {{ range .Pages.ByDate.Reverse }}
+          <article class="post-list-card group">
+            <a href="{{ .RelPermalink }}" class="absolute inset-0 z-10 rounded-[inherit]" aria-label="{{ .Title }}"></a>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
+              <h2 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+                {{ .Title }}
+              </h2>
+              <time datetime="{{ .Date.Format "2006-01-02" }}" class="font-ui text-xs text-gray-500 dark:text-gray-400 tabular-nums flex-shrink-0">
+                {{ .Date.Format "01-02" }}
+              </time>
+            </div>
+
+            {{- $excerpt := .Description | default (.Summary | plainify | truncate 140) -}}
+            {{- if $excerpt }}
+            <p class="mt-1.5 text-sm text-gray-600 dark:text-gray-300 line-clamp-2 leading-relaxed">
+              {{ $excerpt }}
+            </p>
+            {{- end }}
+
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+              {{- if .Params.tags }}
+              <div class="flex flex-wrap gap-1.5 relative z-20">
+                {{ range .Params.tags }}
+                <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}"
+                   class="tag-chip font-ui text-xs bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 px-2 py-0.5 rounded hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors"
+                   onclick="event.stopPropagation();">
+                  #{{ . }}
+                </a>
+                {{ end }}
+              </div>
+              {{- else }}
+              <div></div>
+              {{- end }}
+
+              {{- $readMins := math.Round (div (countwords .Content) 200.0) -}}
+              {{- if lt $readMins 1 }}{{ $readMins = 1 }}{{ end -}}
+              <span class="font-ui text-xs text-gray-400 dark:text-gray-500 tabular-nums">
+                {{ $readMins }} 分钟阅读
+              </span>
+            </div>
+          </article>
+          {{ end }}
+        </div>
+      </div>
+      {{ end }}
+    </div>
+
+    {{ if or .Paginator.HasPrev .Paginator.HasNext }}
+    <nav class="mt-10 flex justify-between font-ui text-sm" aria-label="分页导航">
+      {{ if .Paginator.HasPrev }}
+      <a href="{{ .Paginator.Prev.URL }}" class="px-4 py-2 editorial-surface text-gray-700 dark:text-gray-200 hover:border-blue-400 transition-colors">
+        &larr; {{ i18n "pagination_previous" | default "上一页" }}
+      </a>
+      {{ else }}
+      <div></div>
+      {{ end }}
+
+      {{ if .Paginator.HasNext }}
+      <a href="{{ .Paginator.Next.URL }}" class="px-4 py-2 editorial-surface text-gray-700 dark:text-gray-200 hover:border-blue-400 transition-colors">
+        {{ i18n "pagination_next" | default "下一页" }} &rarr;
+      </a>
+      {{ else }}
+      <div></div>
+      {{ end }}
+    </nav>
+    {{ end }}
+  </section>
+{{ end }}

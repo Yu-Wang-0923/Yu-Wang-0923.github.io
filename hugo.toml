@@ -8,6 +8,10 @@ theme = 'void'
   [build.buildStats]
     enable = true
 
+[security]
+  [security.exec]
+    allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
+
 # 社交链接
 [params]
   [params.social]

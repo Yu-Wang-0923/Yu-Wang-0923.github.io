@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction `ltr` }}" class="h-full">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="min-h-dvh flex flex-col font-bilingual">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:rounded-md focus:bg-blue-600 focus:text-white font-ui text-sm">
+    跳到正文
+  </a>
+
+  <header class="site-header sticky top-0 z-30 w-full" x-data="{ mobileOpen: false }" @keydown.escape.window="mobileOpen = false" @click.outside="mobileOpen = false">
+    <div class="w-full max-w-4xl mx-auto px-5 sm:px-8">
+      {{ partial "header.html" . }}
+    </div>
+
+    <!-- Mobile navigation drawer -->
+    <div
+      id="mobile-nav"
+      x-cloak
+      x-show="mobileOpen"
+      x-transition:enter="transition ease-out duration-150"
+      x-transition:enter-start="opacity-0 -translate-y-1"
+      x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-100"
+      x-transition:leave-start="opacity-100 translate-y-0"
+      x-transition:leave-end="opacity-0 -translate-y-1"
+      class="mobile-nav-panel md:hidden"
+    >
+      <div class="w-full max-w-4xl mx-auto px-5 py-3">
+        {{ partial "menu.html" (dict "menuID" "main" "page" . "variant" "mobile") }}
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="flex-1 w-full max-w-4xl mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-12">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="w-full max-w-4xl mx-auto px-5 sm:px-8">
+    {{ partial "footer.html" . }}
+  </footer>
+</body>
+</html>
