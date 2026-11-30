@@ -1,8 +1,4 @@
-{{/* Honours listing.
-     Data: data/honors.json ([{category, year, title, level, issuer, recipients, advisor, cert}]).
-     One continuous list grouped by year — no tabs — using the same citation-list
-     component as /publications/ (assets/css/citation.css).
-     `category` stays in the data but is not rendered; add tabs back if needed. */}}
+{{/* Honours listing — continuous year-grouped structured academic list. */}}
 {{- $items := hugo.Data.honors -}}
 {{- with resources.Get "css/citation.css" -}}
 <style>{{ .Content | safeCSS }}</style>
@@ -12,18 +8,29 @@
 {{- range $items -}}
   {{- with .year }}{{ $years = $years | append . }}{{ end -}}
 {{- end -}}
+{{- $uniqYears := uniq $years -}}
 
 <div class="pub-page hon-page">
-  {{- range uniq $years }}
-  {{- $year := . }}
-  {{- $yearItems := where $items "year" $year }}
-  <div class="pub-group">
-    <div class="pub-group__year">{{ $year }}</div>
-    <div class="pub-group__items">
-      {{- range $yearItems }}
-      {{ partial "honors-entry.html" (dict "entry" .) }}
-      {{- end }}
-    </div>
+  <div class="acad-summary">
+    <span>共 {{ len $items }} 项</span>
+    {{- if gt (len $uniqYears) 1 }}
+    <span class="acad-summary__sep" aria-hidden="true">&middot;</span>
+    <span>{{ index $uniqYears (sub (len $uniqYears) 1) }} – {{ index $uniqYears 0 }}</span>
+    {{- end }}
   </div>
-  {{- end }}
+
+  <div>
+    {{- range $uniqYears }}
+    {{- $year := . }}
+    {{- $yearItems := where $items "year" $year }}
+    <div class="pub-group">
+      <div class="pub-group__year">{{ $year }}</div>
+      <div class="pub-group__items">
+        {{- range $yearItems }}
+        {{ partial "honors-entry.html" (dict "entry" .) }}
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
 </div>

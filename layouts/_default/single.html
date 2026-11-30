@@ -2,9 +2,9 @@
   {{- $isPost := eq .Section "posts" -}}
 
   {{- if not $isPost -}}
-  <!-- Standalone academic / info page (Publications, Honors, Activities, etc.) -->
+  <!-- Standalone academic / info page (borderless airy canvas) -->
   <article class="w-full">
-    <header class="mb-7 pb-4 border-b editorial-divider">
+    <header class="mb-7">
       <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
         {{ .Title }}
       </h1>
@@ -15,7 +15,7 @@
       {{ end }}
     </header>
 
-    <div class="editorial-surface p-5 sm:p-8">
+    <div>
       {{ .Content }}
     </div>
   </article>

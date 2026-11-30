@@ -1,89 +1,104 @@
 /* ==========================================================================
-   Publications listing — tabbed citation list (DBLP / ACL Anthology style)
-   Scoped to .pub-page; markup from layouts/shortcodes/publications.html.
-   Tabs: Alpine sets one attribute (data-tab); CSS does the showing/hiding,
-   so a no-JS reader still gets both panels in the document.
+   Unified Academic Listing System
+   Shared by /publications/, /honors/, and /activities/.
+   Design: Borderless canvas, sticky year rail, 3-tier structured entry rows
+           (Title + Actions / Metadata / Venue or Talk), full light/dark parity.
    ========================================================================== */
 
 .pub-page {
-  /* spacing scale, 4px base */
-  --s1: 0.25rem;
-  --s2: 0.5rem;
-  --s3: 0.75rem;
-  --s4: 1rem;
-  --s5: 1.5rem;
-  --s6: 2rem;
-  --s7: 3rem;
+  --acad-ink: #111827;
+  --acad-body: #334155;
+  --acad-muted: #526072;
+  --acad-quiet: #64748b;
+  --acad-line: #e5e9f0;
+  --acad-line-strong: #d3dbe6;
+  --acad-hover-bg: rgba(15, 23, 42, 0.025);
+  --acad-accent: #2563eb;
+  --acad-accent-hover: #1d4ed8;
+  --acad-accent-soft: rgba(37, 99, 235, 0.08);
+  --acad-accent-border: rgba(37, 99, 235, 0.24);
+  --acad-btn-bg: #ffffff;
+  --acad-btn-border: #d8dee8;
+  --acad-btn-text: #334155;
 
-  /* ink */
-  --pub-ink: #111827;
-  --pub-body: #313a48;
-  --pub-muted: #5b6472;
-  --pub-quiet: #6b7280;
-  --pub-line: #e6eaf0;
-  --pub-line-strong: #d8dee8;
-  --pub-accent: #2563eb;
-  --pub-accent-line: #c9dbf8;
+  --acad-rail: 4rem;
+  --acad-rail-gap: 1.5rem;
 
-  --pub-rail: 3.25rem;
-  --pub-rail-gap: 1rem;
-  --pub-hang: 1.25rem;
-
-  color: var(--pub-body);
+  color: var(--acad-body);
 }
 
-.pub-page ::selection {
-  background: #dbeafe;
-  color: #0f172a;
+.dark .pub-page {
+  --acad-ink: #f1f5f9;
+  --acad-body: #cbd5e1;
+  --acad-muted: #94a3b8;
+  --acad-quiet: #8291a7;
+  --acad-line: #1e293b;
+  --acad-line-strong: #334155;
+  --acad-hover-bg: rgba(148, 163, 184, 0.05);
+  --acad-accent: #60a5fa;
+  --acad-accent-hover: #93c5fd;
+  --acad-accent-soft: rgba(96, 165, 250, 0.14);
+  --acad-accent-border: rgba(96, 165, 250, 0.34);
+  --acad-btn-bg: rgba(15, 23, 42, 0.65);
+  --acad-btn-border: #334155;
+  --acad-btn-text: #cbd5e1;
 }
 
-/* ---------- tab bar ---------- */
+/* ---------- Top bar: Tabs & Summary ---------- */
 .pub-page .pub-tabs {
   display: flex;
-  align-items: baseline;
-  gap: 1.75rem;
-  margin: 0 0 var(--s5);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0 0 1.75rem;
   padding: 0;
-  border-bottom: 1px solid var(--pub-line-strong);
+  border-bottom: 1px solid var(--acad-line-strong);
 }
 
 .pub-page .pub-tab {
   position: relative;
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.4rem;
+  align-items: center;
+  gap: 0.45rem;
   margin: 0 0 -1px;
-  padding: 0 0 0.6rem;
+  padding: 0.15rem 0 0.7rem;
   border: 0;
   background: none;
-  font-family: inherit;
-  font-size: 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--pub-quiet);
+  color: var(--acad-quiet);
   cursor: pointer;
   transition: color 0.15s ease;
 }
 
 .pub-page .pub-tab:hover {
-  color: var(--pub-ink);
+  color: var(--acad-ink);
 }
 
 .pub-page .pub-tab__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 9999px;
+  background: var(--acad-hover-bg);
   font-family: var(--font-ui);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: var(--pub-quiet);
+  color: var(--acad-quiet);
   font-variant-numeric: tabular-nums;
 }
 
 .pub-page .pub-tab:focus-visible {
-  outline: 2px solid var(--pub-accent);
+  outline: 2px solid var(--acad-accent);
   outline-offset: 2px;
   border-radius: 0.25rem;
 }
 
-/* hidden radios drive the tabs */
+/* hidden radios drive CSS-only tabs */
 .pub-page .pub-tabinput {
   position: absolute;
   width: 1px;
@@ -99,11 +114,26 @@
   display: none;
 }
 
-/* Tab state rules are generated per page by layouts/partials/tab-rules.html,
-   so this file only carries the appearance and the base hide. */
-/* ---------- type group ---------- */
+/* Summary meta bar (for non-tabbed pages like Honors) */
+.pub-page .acad-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: -0.5rem 0 1.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  color: var(--acad-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-page .acad-summary__sep {
+  opacity: 0.4;
+}
+
+/* ---------- Subsection headings (Journal / Conference) ---------- */
 .pub-page .pub-sub {
-  margin-top: var(--s5);
+  margin-top: 2.25rem;
 }
 
 .pub-page .pub-sub:first-of-type {
@@ -113,42 +143,44 @@
 .pub-page .pub-sub__head {
   display: flex;
   align-items: baseline;
-  gap: var(--s3);
-  margin: 0 0 0.6875rem;
+  gap: 0.65rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--acad-line-strong);
 }
 
 .pub-page .pub-sub__label {
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  color: var(--pub-ink);
+  font-family: var(--font-bilingual);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--acad-ink);
 }
 
 .pub-page .pub-sub__en {
   font-family: var(--font-ui);
-  font-size: 0.75rem;
-  color: var(--pub-quiet);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--acad-quiet);
 }
 
 .pub-page .pub-sub__count {
   margin-left: auto;
   font-family: var(--font-ui);
-  font-size: 0.75rem;
-  color: var(--pub-quiet);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--acad-quiet);
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- year rail ----------
-   One block per year: a hairline marks the block boundary, so years that hold a
-   single award still read as a section rather than a stray line. */
+/* ---------- Year rail grid ---------- */
 .pub-page .pub-group {
   display: grid;
-  grid-template-columns: var(--pub-rail) minmax(0, 1fr);
-  column-gap: var(--pub-rail-gap);
-  border-top: 1px solid var(--pub-line);
-  padding-top: 0.7rem;
-  margin-top: 1.1rem;
+  grid-template-columns: var(--acad-rail) minmax(0, 1fr);
+  column-gap: var(--acad-rail-gap);
+  border-top: 1px solid var(--acad-line-strong);
+  padding-top: 1.15rem;
+  margin-top: 1.5rem;
 }
 
 .pub-page .pub-group:first-child {
@@ -161,352 +193,330 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.pub-page .pub-group__year:empty {
-  display: none;
+.pub-page .pub-group__year {
+  position: sticky;
+  top: 5.25rem;
+  align-self: start;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+  padding-top: 0.15rem;
+  color: var(--acad-quiet);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 
-.pub-page .pub-group__year {
-  font-family: var(--font-ui);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.3;
-  padding-top: 0.15rem;
-  color: var(--pub-quiet);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
+.pub-page .pub-group__year:empty {
+  display: none;
 }
 
 .pub-page .pub-group__items {
   min-width: 0;
 }
 
-/* ---------- citation paragraph ---------- */
-.pub-page .pub-cite {
+/* ---------- Structured Academic Entry Row ---------- */
+.pub-page .acad-item {
+  padding: 0.85rem 0.75rem;
+  margin: 0 -0.75rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.16s ease;
+}
+
+.pub-page .acad-item:first-child {
+  padding-top: 0.2rem;
+}
+
+.pub-page .acad-item:hover {
+  background-color: var(--acad-hover-bg);
+}
+
+.pub-page .acad-item + .acad-item {
+  border-top: 1px solid var(--acad-line);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.pub-page .acad-item__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.pub-page .acad-item__title {
   margin: 0;
-  padding-left: var(--pub-hang);
-  text-indent: calc(-1 * var(--pub-hang));
-  font-family: inherit;
-  font-size: 0.8438rem;
-  line-height: 1.62;
-  color: var(--pub-body);
+  font-family: var(--font-bilingual);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--acad-ink);
   text-wrap: pretty;
 }
 
-.pub-page .pub-cite + .pub-cite {
-  margin-top: 0.55rem;
-}
-
-.pub-page .pub-cite__authors {
-  color: var(--pub-muted);
-}
-
-.pub-page .pub-cite__authors strong {
-  color: var(--pub-ink);
-  font-weight: 600;
-}
-
-.pub-page .pub-cite__title {
-  font-weight: 600;
-  color: #1d4ed8;
+.pub-page a.acad-item__title {
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
-.pub-page a.pub-cite__title:hover {
-  color: #1e40af;
+.pub-page a.acad-item__title:hover {
+  color: var(--acad-accent-hover);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-  text-decoration-color: var(--pub-accent-line);
+  text-underline-offset: 3px;
+  text-decoration-color: var(--acad-accent-border);
 }
 
-.pub-page .pub-cite__venue {
-  font-style: italic;
-  color: #4b5563;
-}
-
-/* trailing actions inside the citation run: [PDF] [Submitted] */
-.pub-page .pub-cite__action {
-  display: inline;
-  margin-left: 0.4rem;
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: inherit;
-  color: #475569;
-  text-decoration: none;
-  white-space: nowrap;
-  /* the citation's hanging indent must not reach inside the marker */
-  text-indent: 0;
-}
-
-.pub-page .pub-cite__action::before {
-  content: "[";
-  opacity: 0.55;
-}
-
-.pub-page .pub-cite__action::after {
-  content: "]";
-  opacity: 0.55;
-}
-
-.pub-page a.pub-cite__action:hover {
-  color: #1d4ed8;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.pub-page .pub-cite__icon {
-  display: inline-block;
-  width: 0.68rem;
-  height: 0.68rem;
-  margin-right: 0.12rem;
-  vertical-align: -0.1em;
-}
-
-.pub-page .pub-cite__action--status {
-  color: var(--pub-quiet);
-}
-
-.pub-page .pub-cite__action--status.is-accepted {
-  color: #047857;
-}
-
-.pub-page .pub-cite__action--status.is-submitted {
-  color: #0369a1;
-}
-
-.pub-page .pub-cite__action--status.is-review {
-  color: #b45309;
-}
-
-.pub-page .pub-cite__action--status.is-editor {
-  color: #6d28d9;
-}
-
-.pub-page .pub-cite__action--status.is-decision {
-  color: #0f766e;
-}
-
-.pub-page .pub-cite__action--status.is-consider {
-  color: #475569;
-}
-
-/* keyboard focus */
-.pub-page a.pub-cite__title:focus-visible,
-.pub-page a.pub-cite__action:focus-visible {
-  outline: 2px solid var(--pub-accent);
+.pub-page a.acad-item__title:focus-visible,
+.pub-page a.acad-btn:focus-visible {
+  outline: 2px solid var(--acad-accent);
   outline-offset: 2px;
   border-radius: 0.25rem;
 }
 
-/* ---------- narrow viewports ---------- */
-@media (max-width: 640px) {
-  .pub-page {
-    --pub-hang: 1rem;
-  }
+.pub-page .acad-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  padding-top: 0.1rem;
+}
 
+/* Row 2: Secondary metadata (authors / issuer / date & location) */
+.pub-page .acad-item__meta {
+  margin-top: 0.3rem;
+  font-size: 0.8438rem;
+  line-height: 1.58;
+  color: var(--acad-muted);
+}
+
+.pub-page .acad-item__meta--ui {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  color: var(--acad-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-page .acad-item__meta strong {
+  color: var(--acad-ink);
+  font-weight: 600;
+}
+
+.pub-page .acad-item__dot {
+  opacity: 0.4;
+  user-select: none;
+}
+
+/* Row 3: Venue line (publications) */
+.pub-page .acad-item__venue {
+  margin-top: 0.25rem;
+  font-size: 0.8438rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--acad-body);
+}
+
+/* Row 3: Talk strip (activities) */
+.pub-page .acad-item__talk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin-top: 0.45rem;
+  padding: 0.4rem 0.65rem;
+  border-left: 2px solid var(--acad-accent);
+  border-radius: 0 0.375rem 0.375rem 0;
+  background: var(--acad-accent-soft);
+  font-size: 0.8438rem;
+  line-height: 1.5;
+}
+
+.pub-page .acad-item__talk-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--acad-accent);
+  white-space: nowrap;
+}
+
+.pub-page .acad-item__talk-title {
+  color: var(--acad-ink);
+  font-weight: 500;
+}
+
+/* ---------- Action Pills (PDF / DOI / 证书 / Slides) ---------- */
+.pub-page .acad-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid var(--acad-btn-border);
+  border-radius: 9999px;
+  background: var(--acad-btn-bg);
+  font-family: var(--font-ui);
+  font-size: 0.73rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--acad-btn-text);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pub-page .acad-btn:hover {
+  color: var(--acad-accent-hover);
+  border-color: var(--acad-accent-border);
+  background: var(--acad-accent-soft);
+}
+
+.pub-page .acad-btn__icon {
+  width: 0.78rem;
+  height: 0.78rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Status & Award Level Badges ---------- */
+.pub-page .acad-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 9999px;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: #475569;
+  background: rgba(100, 116, 139, 0.11);
+}
+
+.pub-page .acad-badge.is-accepted {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.pub-page .acad-badge.is-submitted {
+  color: #0369a1;
+  background: rgba(14, 165, 233, 0.12);
+}
+
+.pub-page .acad-badge.is-review {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.pub-page .acad-badge.is-editor {
+  color: #6d28d9;
+  background: rgba(139, 92, 246, 0.12);
+}
+
+.pub-page .acad-badge.is-decision {
+  color: #0f766e;
+  background: rgba(20, 184, 166, 0.12);
+}
+
+.pub-page .acad-badge.is-consider {
+  color: #475569;
+  background: rgba(100, 116, 139, 0.12);
+}
+
+.dark .pub-page .acad-badge {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.dark .pub-page .acad-badge.is-accepted {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.18);
+}
+
+.dark .pub-page .acad-badge.is-submitted {
+  color: #7dd3fc;
+  background: rgba(14, 165, 233, 0.18);
+}
+
+.dark .pub-page .acad-badge.is-review {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.dark .pub-page .acad-badge.is-editor {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.2);
+}
+
+.dark .pub-page .acad-badge.is-decision {
+  color: #5eead4;
+  background: rgba(20, 184, 166, 0.18);
+}
+
+.dark .pub-page .acad-badge.is-consider {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+/* ---------- Mobile Responsive (<= 640px) ---------- */
+@media (max-width: 640px) {
   .pub-page .pub-tabs {
     gap: 1.25rem;
-  }
-
-  .pub-page .pub-tab {
-    font-size: 0.9375rem;
+    margin-bottom: 1.35rem;
   }
 
   .pub-page .pub-group {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.25rem;
+    row-gap: 0.45rem;
+    padding-top: 1rem;
     margin-top: 1.25rem;
-    padding-top: 0.7rem;
-  }
-
-  .pub-page .pub-group:first-child {
-    margin-top: 0;
-    padding-top: 0;
   }
 
   .pub-page .pub-group__year {
-    font-size: 0.875rem;
-    line-height: 1.2;
+    position: static;
+    font-size: 0.9375rem;
     padding-top: 0;
   }
 
-  .pub-page .pub-group__year:empty {
-    display: none;
+  .pub-page .acad-item {
+    padding: 0.8rem 0;
+    margin: 0;
   }
 
-  .pub-page .pub-cite {
+  .pub-page .acad-item:hover {
+    background-color: transparent;
+  }
+
+  .pub-page .acad-item__head {
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pub-page .acad-item__title {
+    font-size: 0.9375rem;
+  }
+
+  .pub-page .acad-item__actions {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+
+  .pub-page .acad-item__meta,
+  .pub-page .acad-item__venue {
     font-size: 0.8125rem;
-    line-height: 1.6;
-  }
-
-  .pub-page .pub-cite + .pub-cite {
-    margin-top: 0.7rem;
   }
 }
 
-/* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .pub-page .pub-cite__title,
-  .pub-page a.pub-cite__action {
+  .pub-page .acad-item,
+  .pub-page a.acad-item__title,
+  .pub-page .acad-btn,
+  .pub-page .pub-tab {
     transition: none;
-  }
-}
-
-/* ---------- dark mode ---------- */
-.dark .pub-page {
-  --pub-ink: #f1f3f7;
-  --pub-body: #c3ccd8;
-  --pub-muted: #9aa4b2;
-  --pub-quiet: #8f99a8;
-  --pub-line: #2d3441;
-  --pub-line-strong: #3a4351;
-  --pub-accent-line: #3d5a86;
-}
-
-.dark .pub-page ::selection {
-  background: #1e3a8a;
-  color: #eff6ff;
-}
-
-.dark .pub-page .pub-cite__venue {
-  color: #a8b2c1;
-}
-
-.dark .pub-page .pub-cite__title {
-  color: #93c5fd;
-}
-
-.dark .pub-page a.pub-cite__action {
-  color: #a8b2c1;
-}
-
-.dark .pub-page a.pub-cite__action:hover {
-  color: #93c5fd;
-}
-
-.dark .pub-page a.pub-cite__title:hover {
-  color: #bfdbfe;
-  text-decoration-color: #3d5a86;
-}
-
-.dark .pub-page .pub-cite__action--status.is-accepted {
-  color: #6ee7b7;
-}
-
-.dark .pub-page .pub-cite__action--status.is-submitted {
-  color: #7dd3fc;
-}
-
-.dark .pub-page .pub-cite__action--status.is-review {
-  color: #fcd34d;
-}
-
-.dark .pub-page .pub-cite__action--status.is-editor {
-  color: #c4b5fd;
-}
-
-.dark .pub-page .pub-cite__action--status.is-decision {
-  color: #5eead4;
-}
-
-.dark .pub-page .pub-cite__action--status.is-consider {
-  color: #b6c0ce;
-}
-
-/* ---------- honours page: Chinese runs need a little air between fields ---------- */
-.hon-page .pub-cite__venue,
-.hon-page .pub-cite__authors {
-  margin-left: 0.25em;
-}
-
-/* ---------- activities page: structured event rows sharing the year-rail grammar ---------- */
-.act-page .act-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.22rem;
-  padding: 0;
-  margin: 0;
-}
-
-.act-page .act-item + .act-item {
-  margin-top: 0.85rem;
-  padding-top: 0.85rem;
-  border-top: 1px dashed var(--pub-line);
-}
-
-.act-page .act-item__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-}
-
-.act-page .act-item__title {
-  font-family: inherit;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--pub-ink);
-}
-
-.act-page .act-item__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.75rem;
-  font-family: var(--font-ui);
-  font-size: 0.78125rem;
-  color: var(--pub-quiet);
-  font-variant-numeric: tabular-nums;
-}
-
-.act-page .act-item__sep {
-  opacity: 0.45;
-}
-
-.act-page .act-item__talk {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.5rem;
-  margin-top: 0.15rem;
-  font-size: 0.8438rem;
-  line-height: 1.55;
-  color: var(--pub-body);
-}
-
-.act-page .act-item__talk-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--pub-accent);
-  background: rgba(37, 99, 235, 0.08);
-  padding: 0.08rem 0.45rem;
-  border-radius: 0.25rem;
-  white-space: nowrap;
-}
-
-.dark .act-page .act-item__talk-badge {
-  color: #93c5fd;
-  background: rgba(96, 165, 250, 0.15);
-}
-
-.act-page .act-item__talk-title {
-  color: var(--pub-ink);
-}
-
-@media (max-width: 640px) {
-  .act-page .act-item__title {
-    font-size: 0.875rem;
-  }
-
-  .act-page .act-item__talk {
-    font-size: 0.8125rem;
   }
 }

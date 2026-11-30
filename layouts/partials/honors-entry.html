@@ -1,8 +1,7 @@
-{{/* One honour rendered as a citation-style paragraph, sharing the
-     citation-list component used by the publications page.
-     Context: dict "entry" (map from data/honors.json).
-     Spaces between the fields are literal on purpose: Go template trimming
-     would otherwise glue Chinese words together. */}}
+{{/* One honour rendered as a structured academic entry, matching /publications/ and /activities/.
+     Row 1: Award title (left) + Level badge & Certificate pill (right).
+     Row 2: Issuer (when present).
+     Row 3: Team recipients / Advisor (when present). */}}
 {{- $e := .entry -}}
 {{- $level := $e.level -}}
 {{- $tier := "is-consider" -}}
@@ -17,16 +16,46 @@
     {{- $tier = "is-editor" -}}
   {{- end -}}
 {{- end -}}
+{{- $showRecipients := and $e.recipients (ne $e.recipients "王宇") -}}
 
-<p class="pub-cite">
-  {{- if $e.cert -}}
-  <a class="pub-cite__title" href="{{ $e.cert }}" target="_blank" rel="noopener noreferrer">{{ $e.title }}</a>
-  {{- else -}}
-  <span class="pub-cite__title">{{ $e.title }}</span>
-  {{- end -}}
-  {{ with $e.issuer }} <span class="pub-cite__venue">{{ . }}</span>{{ end }}
-  {{ with $e.recipients }}{{ if ne . "王宇" }} <span class="pub-cite__authors">{{ . }}</span>{{ end }}{{ end }}
-  {{ with $e.advisor }} <span class="pub-cite__authors">{{ . }}</span>{{ end }}
-  {{ with $level }} <span class="pub-cite__action pub-cite__action--status {{ $tier }}">{{ . }}</span>{{ end }}
-  {{ with $e.cert }} <a class="pub-cite__action" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="证书：{{ $e.title }}"><svg class="pub-cite__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>证书</a>{{ end }}
-</p>
+<article class="acad-item">
+  <div class="acad-item__head">
+    {{- if $e.cert }}
+    <a class="acad-item__title" href="{{ $e.cert }}" target="_blank" rel="noopener noreferrer">{{ $e.title }}</a>
+    {{- else }}
+    <h3 class="acad-item__title">{{ $e.title }}</h3>
+    {{- end }}
+
+    {{- if or $level $e.cert }}
+    <div class="acad-item__actions">
+      {{- with $level }}
+      <span class="acad-badge {{ $tier }}">{{ . }}</span>
+      {{- end }}
+      {{- with $e.cert }}
+      <a class="acad-btn" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="证书：{{ $e.title }}">
+        <svg class="acad-btn__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        证书
+      </a>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+
+  {{- with $e.issuer }}
+  <div class="acad-item__meta">{{ . }}</div>
+  {{- end }}
+
+  {{- if or $showRecipients $e.advisor }}
+  <div class="acad-item__meta acad-item__meta--ui">
+    {{- if $showRecipients }}
+    <span>成员：{{ $e.recipients }}</span>
+    {{- end }}
+    {{- if and $showRecipients $e.advisor }}
+    <span class="acad-item__dot" aria-hidden="true">&middot;</span>
+    {{- end }}
+    {{- with $e.advisor }}
+    <span>{{ . }}</span>
+    {{- end }}
+  </div>
+  {{- end }}
+</article>
