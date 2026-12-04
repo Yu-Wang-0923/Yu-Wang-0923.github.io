@@ -1,6 +1,22 @@
 [
   {
     "year": "2026",
+    "date": "2026/11/13",
+    "location": "河套数学与交叉学科研究院（深圳）",
+    "title": "生物医学中的数学智能",
+    "talk": "IdopNet计算演示",
+    "slides": "/pdfs/idopnetwork-himis-slides-2026.pptx"
+  },
+  {
+    "year": "2026",
+    "date": "2026/10/21",
+    "location": "北京雁栖湖应用数学研究院",
+    "title": "Data-Driven Life Sciences: Opportunities and Challenges in Biostatistics",
+    "talk": "如何使用idopNetwork计算平台",
+    "slides": ""
+  },
+  {
+    "year": "2026",
     "date": "2026/9/18 – 2026/9/20",
     "location": "内蒙古师范大学",
     "title": "魅丽数学系列会议-数学与力学专题研讨会",
