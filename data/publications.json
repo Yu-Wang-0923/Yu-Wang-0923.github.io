@@ -2,6 +2,16 @@
   "published": [
     {
       "type": "conference",
+      "year": "2027",
+      "authors": "Shuaijie Zhang, <strong>Yu Wang</strong>, Yihan Meng, Rongling Wu.",
+      "title": "Systemic protein-network dependencies predict chronic kidney disease.",
+      "venue": "International School and Conference on Network Science (NetSciX), Hong Kong, Jan 24–27, 2027 (poster).",
+      "doi": "",
+      "pdf": "",
+      "status": "Accepted"
+    },
+    {
+      "type": "conference",
       "year": "2026",
       "authors": "Tianxiang Hao, <strong>Yu Wang</strong>, Chenxi Song, Kejun He, Ya Zhou, Haohuan Fu.",
       "title": "AgenticECG: Autonomous Hypothesis-to-Factor Discovery Framework for ECG Classification.",
@@ -158,16 +168,6 @@
       "authors": "Junjie Cai, Bo Chen, Honglin Wang, <strong>Yu Wang</strong>, Chongyou Rao, Hebin Che, Xiazhen Qin, Chunguang Mu, Kunlun He.",
       "title": "Ranking Remaining Time to First Myocardial Infarct Annotation from ECG–Report Pairs by Deep Survival Analysis.",
       "venue": "IEEE Journal of Biomedical and Health Informatics.",
-      "doi": "",
-      "pdf": "",
-      "status": "Submitted"
-    },
-    {
-      "type": "conference",
-      "year": "",
-      "authors": "Shuaijie Zhang, <strong>Yu Wang</strong>, Yihan Meng, Rongling Wu.",
-      "title": "Systemic protein-network dependencies predict chronic kidney disease.",
-      "venue": "NETSCIX2027, submission #169.",
       "doi": "",
       "pdf": "",
       "status": "Submitted"
