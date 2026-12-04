@@ -43,7 +43,31 @@
   </div>
 
   <div class="acad-item__meta">{{ $e.authors | safeHTML }}</div>
-  {{- with $venue }}
-  <div class="acad-item__venue">{{ . }}</div>
+  {{- $hasTags := or $e.jcr $e.cas $e.note $e.organizer $e.level -}}
+  {{- if or $venue $hasTags }}
+  <div class="acad-item__venue-row">
+    {{- with $venue }}
+    <div class="acad-item__venue">{{ . }}</div>
+    {{- end }}
+    {{- if $hasTags }}
+    <div class="acad-item__tags">
+      {{- with $e.jcr }}
+      <span class="acad-tag{{ if eq . "JCR Q1" }} is-q1{{ end }}">{{ . }}</span>
+      {{- end }}
+      {{- with $e.cas }}
+      <span class="acad-tag{{ if or (in . "1区") (in . "Top") }} is-top{{ end }}">{{ . }}</span>
+      {{- end }}
+      {{- with $e.note }}
+      <span class="acad-tag">{{ . }}</span>
+      {{- end }}
+      {{- with $e.organizer }}
+      <span class="acad-tag">主办：{{ . }}</span>
+      {{- end }}
+      {{- with $e.level }}
+      <span class="acad-tag is-top">{{ . }}</span>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
   {{- end }}
 </article>
